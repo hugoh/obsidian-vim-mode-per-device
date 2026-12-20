@@ -38,8 +38,10 @@ driven by [release-please](https://github.com/googleapis/release-please) from
    `package.json` and updates `CHANGELOG.md`.
 2. Merge the release PR when you want to ship. The
    [`ci`](.github/workflows/ci.yml) workflow tags `X.Y.Z` and opens a
-   draft release. It then builds, attests provenance for `main.js`, attaches
-   `main.js` and `manifest.json`, and publishes the release.
+   draft release. Its `build` job then builds the plugin, and its `publish` job
+   attests provenance for `main.js` and `manifest.json`, attaches both, and
+   publishes the release. They are separate so that no dependency runs in the
+   job that can sign.
 
 `versions.json` maps plugin versions to the oldest Obsidian they support. Add
 an entry only when you raise `minAppVersion` in `manifest.json`, in the same
