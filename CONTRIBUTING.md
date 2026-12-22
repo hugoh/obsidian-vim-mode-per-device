@@ -29,23 +29,16 @@ linter, TypeScript and the tests.
 ## Releasing
 
 Obsidian requires the release tag to equal `manifest.json`'s `version` (with no
-`v` prefix), and it reads that version from the default branch. Releases are
-driven by [release-please](https://github.com/googleapis/release-please) from
-[Conventional Commits](https://www.conventionalcommits.org):
+`v` prefix), and it reads that version from the default branch. Merging a
+`feat`, `fix`, `perf` or breaking change into `main` releases it. In
+`.github/workflows/ci.yml`, `version` picks the number, `build` builds the
+assets, `tag` commits `manifest.json` and `package.json` and tags that commit,
+and `publish` attests and uploads `main.js` and `manifest.json`. They are separate
+so that no dependency runs in a job that can push or sign.
 
-1. Merge `feat:` / `fix:` PRs as usual. release-please keeps a
-   `chore(main): release X.Y.Z` PR open that bumps `manifest.json` and
-   `package.json` and updates `CHANGELOG.md`.
-2. Merge the release PR when you want to ship. The
-   [`ci`](.github/workflows/ci.yml) workflow tags `X.Y.Z` and opens a
-   draft release. Its `build` job then builds the plugin, and its `publish` job
-   attests provenance for `main.js` and `manifest.json`, attaches both, and
-   publishes the release. They are separate so that no dependency runs in the
-   job that can sign.
+`tag` uses the `release` environment, limited to `main`, and its secret
+`OBSIDIAN_RELEASE_PRIVATE_KEY`, the key of the app allowed to push there.
 
 `versions.json` maps plugin versions to the oldest Obsidian they support. Add
 an entry only when you raise `minAppVersion` in `manifest.json`, in the same
 PR. The `obsidian_lint` step flags any API newer than `minAppVersion`.
-
-The release PR is opened with a GitHub App token (`RELEASE_APP_CLIENT_ID` variable,
-`RELEASE_APP_PRIVATE_KEY` secret) so that CI runs on it.
