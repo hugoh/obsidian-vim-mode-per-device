@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   hk:
-    uses: hugoh/gh-workflows/.github/workflows/hk.yml@ceb93b2ed38d0534d90ed8c37d7b3cb5bee2493a # v1.43.0
+    uses: hugoh/gh-workflows/.github/workflows/hk.yml@a685ca182ddd031c5e2855e0d4d0a806725a365f # v1.50.2
     permissions:
       contents: read
       packages: read
@@ -47,12 +47,12 @@ jobs:
     outputs:
       version: ${{ steps.release.outputs.version }}
     steps:
-      - uses: hugoh/gh-workflows/setup@ceb93b2ed38d0534d90ed8c37d7b3cb5bee2493a # v1.43.0
+      - uses: hugoh/gh-workflows/setup@a685ca182ddd031c5e2855e0d4d0a806725a365f # v1.50.2
         with:
           fetch-depth: 0
 
       - id: release
-        uses: hugoh/gh-workflows/obsidian-release@b29ef078e7af997afc3d6b2a1294eca45c44dfc1 # v1.49.0
+        uses: hugoh/gh-workflows/obsidian-release@a685ca182ddd031c5e2855e0d4d0a806725a365f # v1.50.2
 
   build:
     needs: version
@@ -62,9 +62,9 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: hugoh/gh-workflows/setup@ceb93b2ed38d0534d90ed8c37d7b3cb5bee2493a # v1.43.0
+      - uses: hugoh/gh-workflows/setup@a685ca182ddd031c5e2855e0d4d0a806725a365f # v1.50.2
 
-      - uses: hugoh/gh-workflows/obsidian-release@b29ef078e7af997afc3d6b2a1294eca45c44dfc1 # v1.49.0
+      - uses: hugoh/gh-workflows/obsidian-release@a685ca182ddd031c5e2855e0d4d0a806725a365f # v1.50.2
         with:
           version: ${{ needs.version.outputs.version }}
 
@@ -104,7 +104,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: hugoh/gh-workflows/obsidian-release@b29ef078e7af997afc3d6b2a1294eca45c44dfc1 # v1.49.0
+      - uses: hugoh/gh-workflows/obsidian-release@a685ca182ddd031c5e2855e0d4d0a806725a365f # v1.50.2
         with:
           version: ${{ needs.version.outputs.version }}
           push-token: ${{ steps.app-token.outputs.token }}
